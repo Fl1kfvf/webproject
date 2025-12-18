@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Мои заметки</h2>
+{% if current_user.is_authenticated %}
+  {% if notes %}
+    <div class="row">
+    {% for note in notes %}
+      <div class="col-md-6 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">{{ note.title }}</h5>
+            <p class="card-text">{{ note.content[:100] }}{% if note.content|length > 100 %}...{% endif %}</p>
+            <a href="{{ url_for('main.edit_note', id=note.id) }}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+            <a href="{{ url_for('main.delete_note', id=note.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить?')">Удалить</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  {% else %}
+    <p>У вас пока нет заметок. <a href="{{ url_for('main.new_note') }}">Создать первую</a>.</p>
+  {% endif %}
+{% else %}
+  <p>Пожалуйста, <a href="{{ url_for('auth.login') }}">войдите</a> или <a href="{{ url_for('auth.register') }}">зарегистрируйтесь</a>.</p>
+{% endif %}
+{% endblock %}
